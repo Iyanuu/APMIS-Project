@@ -1,0 +1,54 @@
+schema: spec-driven
+
+# Project context: constraints that an agent cannot find in the code.
+context: |
+  Language
+  - Write all artifacts in ASD-STE100 Simplified Technical English (STE).
+  - Do not change technical names: code, commands, file paths, identifiers,
+    product names, and existing issue or pull request titles.
+
+  Repositories
+  - Upstream is AFG-Polio-Data/APMIS-Project. The client can see it.
+  - The fork is Iyanuu/APMIS-Project. It is public, and its CI artifacts are public.
+  - In the fork, `development` is a copy of upstream `development`. It changes only
+    by fast-forward from upstream.
+  - In the fork, `main` is the workspace. Only `main` has the `openspec/` folder.
+  - Start each feature branch from `development`. Merge it into `main` with a pull request.
+  - Branch names start with test/, ci/, fix/, docs/, chore/ or feat/.
+  - Pull request titles start with one of these types: feat, fix, test, ci, docs,
+    chore, build, refactor.
+  - The required checks on `main` are `mvn verify`, `Lint Code Base` and
+    `android gate`, plus 1 approval.
+
+  Upstream offers
+  - The fork owner must approve each pull request to upstream, and each change to one.
+  - Do not put the `openspec/`, `.agents/` or `.claude/` folders in an upstream pull request.
+
+  Attribution
+  - Do not add Claude or AI attribution to commits, pull requests, issues or files.
+    For example, no Co-Authored-By line and no "Generated with" line.
+
+  Secrets and data
+  - Do not put credentials, passwords or staging data in files, logs or CI artifacts.
+  - The staging server has real data.
+
+  Servers
+  - There are 3 servers: test (staging), training and production.
+  - The test server runs the feature branch that is under test, not `development`.
+  - The mobile app logs in only when its version is the same as the server version.
+  - Automated tests can use only the test server. Never use training or production.
+
+  Tests
+  - Before you add a new test file, extend the existing test files and helpers,
+    for example TestHelper and TestEntityCreator in the app.
+  - When a test finds a bug, create an issue for the bug. Mark the test
+    @Ignore("#<issue>: <reason>") until the bug is fixed.
+  - A test task does not change product code. A bug fix is a separate task on a fix/ branch.
+  - Campaign is the first area in each test layer. The other areas copy its pattern.
+
+rules:
+  proposal:
+    - Give the issue numbers that the change covers.
+    - State what is out of scope.
+  tasks:
+    - For each task, give the command or the CI check that shows that the task is done.
